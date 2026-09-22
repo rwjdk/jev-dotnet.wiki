@@ -112,14 +112,15 @@ public sealed class DetailedSupportAssessment
 ```
 
 ```csharp
-JevResponse<DetailedSupportAssessment> response =
-    await client.EvaluateAsync<DetailedSupportAssessment>(input);
+JevResponse<DetailedSupportAssessment> detailedResponse =
+    await client.EvaluateAsync<DetailedSupportAssessment>(
+        "The customer cannot sign in after resetting their password.");
 
-Category? category = response.Result.Category?.Choice;
-double? categoryConfidence = response.Result.Category?.Confidence;
-double? severity = response.Result.Severity?.Score;
-double? breakageProbability = response.Result.IsBroken?.Probability;
-bool? aboveSeventyPercent = response.Result.IsBroken?.IsAtLeast(0.7);
+Category? detailedCategory = detailedResponse.Result.Category?.Choice;
+double? categoryConfidence = detailedResponse.Result.Category?.Confidence;
+double? detailedSeverity = detailedResponse.Result.Severity?.Score;
+double? breakageProbability = detailedResponse.Result.IsBroken?.Probability;
+bool? aboveSeventyPercent = detailedResponse.Result.IsBroken?.IsAtLeast(0.7);
 ```
 
 `JevNoul.Value` uses the default threshold of 0.5. To apply a custom threshold directly during mapping, use a `bool` or `bool?` property and put `threshold` on `[JevNoulQuestion]` as in the first example. See [Question types and result shapes](Question-types-and-result-shapes) for the full type matrix.
