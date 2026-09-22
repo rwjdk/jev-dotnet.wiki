@@ -1,16 +1,18 @@
 # JevDotNet wiki
 
-JevDotNet maps answers from the TypeSafe AI Jev API into a C# result object that you define. It supports Choice, Score, and Noul questions.
+JevDotNet turns answers from the [TypeSafe AI Jev API](https://docs.typesafe.ai/introduction) into a C# object you define. You can ask several typed questions about the same text in one call.
 
-Start with **[Building the return object](Building-the-return-object)**. It walks through the attributes, enum criteria, property types, and a complete example.
+**New here? Start with [Getting started](Getting-started).** It takes you from a new .NET project to a working `EvaluateAsync<T>()` call.
 
-## Guides
+## Implement in this order
 
-- [Building the return object](Building-the-return-object) — design your result class and call EvaluateAsync<T>().
-- [Jev Choice](Jev-Choice) — define named options, descriptions, confidence, and probabilities.
-- [Jev Score](Jev-Score) — define an ordered rubric and interpret numeric scores.
-- [Jev Noul](Jev-Noul) — ask yes/no questions and choose a probability threshold.
-- [Question types and result shapes](Question-types-and-result-shapes) — compare the supported C# property types.
-- [Troubleshooting return objects](Troubleshooting-return-objects) — fix validation and mapping errors.
+1. **[Install and make your first call](Getting-started).** Add the [NuGet package](https://www.nuget.org/packages/JevDotNet), supply an API key, and run a complete example. JevDotNet targets .NET 8 or later.
+2. **[Build the return object](Building-the-return-object).** Decide what your code needs to know, then add one attributed, writable property per question.
+   - [Choice](Jev-Choice) selects one named option. Use it for categories or routing.
+   - [Score](Jev-Score) places an answer on an ordered scale. Use it for severity or degree.
+   - [Noul](Jev-Noul) gives the probability of yes. Use it for a proposition or Boolean decision.
+   - [Compare property types](Question-types-and-result-shapes) when choosing simple values or detailed answer records.
+3. **[Evaluate text and use the result](Evaluating-text-and-using-results).** Read `Result` and token counts, inspect confidence or probabilities when needed, and configure the client for your application.
+4. **[Troubleshoot](Troubleshooting-return-objects).** Use the property name and linked guide in an exception to fix return-object, configuration, or response-shape errors.
 
-Install from [NuGet](https://www.nuget.org/packages/JevDotNet) with `dotnet add package JevDotNet`. JevDotNet targets .NET 8 or later. See the [repository README](https://github.com/rwjdk/jev-dotnet#readme) for a short quick start and [TypeSafe AI documentation](https://docs.typesafe.ai/introduction) for the underlying API.
+The [repository README](https://github.com/rwjdk/jev-dotnet#readme) is a short reference; this wiki is the implementation walkthrough.

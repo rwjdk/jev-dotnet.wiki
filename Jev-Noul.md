@@ -161,4 +161,4 @@ Without `True` and `False`, the `criteria` field is omitted. JevDotNet reads the
 - **Setting only `True` or only `False`:** the pair is required when defining criteria.
 - **Looking for `Confidence`:** Noul has one probability and no separate confidence field.
 
-[Build the full return object](Building-the-return-object) · [Question type overview](Question-types-and-result-shapes) · [TypeSafe Noul reference](https://docs.typesafe.ai/primitives/noul)
+[Build the full return object](Building-the-return-object) · [Evaluate text and use results](Evaluating-text-and-using-results) · [TypeSafe Noul reference](https://docs.typesafe.ai/primitives/noul)

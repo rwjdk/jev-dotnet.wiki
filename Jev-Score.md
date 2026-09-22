@@ -167,4 +167,4 @@ The answer's `score` is mapped directly to `double` or `decimal`, or to `JevScor
 - **Writing vague levels:** describe concrete situations such as “workaround exists” rather than only “medium.”
 - **Reading `1.75` as 75%:** it is a location on the chosen scale. Use [Noul](Jev-Noul) for the probability of a yes/no statement.
 
-[Build the full return object](Building-the-return-object) · [Question type overview](Question-types-and-result-shapes) · [TypeSafe Score reference](https://docs.typesafe.ai/primitives/score)
+[Build the full return object](Building-the-return-object) · [Evaluate text and use results](Evaluating-text-and-using-results) · [TypeSafe Score reference](https://docs.typesafe.ai/primitives/score)

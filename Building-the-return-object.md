@@ -2,9 +2,11 @@
 
 The return object is the C# type JevDotNet creates from an API response. Each public property with a Jev question attribute asks one question. The property name becomes that question's ID, and the property type determines how the answer is returned.
 
-## 1. Install and import JevDotNet
+This is the return-object step of the [implementation walkthrough](Getting-started). Work through the class and enum rules below, then [evaluate text and use the result](Evaluating-text-and-using-results).
 
-JevDotNet targets .NET 8 or later.
+## Before you start
+
+Install JevDotNet into a .NET 8+ project:
 
 ```shell
 dotnet add package JevDotNet
@@ -16,7 +18,7 @@ using JevDotNet;
 using JevDotNet.Models;
 ```
 
-## 2. Choose the answers you need
+## 1. Choose the answers you need
 
 For a support message, you might want a category, a severity score, and a yes/no decision. Define one property per question:
 
@@ -38,7 +40,7 @@ The class needs a public parameterless constructor so `EvaluateAsync<SupportAsse
 
 The question text must be nonempty. Give each question a clear, single decision to make from the input text.
 
-## 3. Define criteria with enums
+## 2. Define criteria with enums
 
 Choice uses enum members as the available answers. Add `Description` attributes when the member name alone does not explain the criterion:
 
@@ -68,7 +70,7 @@ public enum Severity
 
 Explicit values make the intended order easy to review. Score returns a numeric value; the enum defines the scale and is not itself the property type.
 
-## 4. Evaluate text and read the result
+## 3. Verify the return object with an evaluation
 
 Store your TypeSafe AI API key outside source code, such as in an environment variable or .NET user secrets.
 
@@ -93,7 +95,7 @@ long outputTokens = response.OutputTokenCount;
 
 The library creates a new `SupportAssessment`, reads the answers by property name, and sets each attributed property. If the API omits an answer or returns an incompatible answer, evaluation throws instead of silently leaving that property unset.
 
-## 5. Choose simple or detailed properties
+## 4. Choose simple or detailed properties
 
 The example above keeps only the values. You can choose detailed result records when you also need confidence, probabilities, or a Score legend:
 
@@ -134,4 +136,4 @@ bool? aboveSeventyPercent = detailedResponse.Result.IsBroken?.IsAtLeast(0.7);
 - A public parameterless constructor on a class used as the result type.
 - An API key supplied from outside the source code.
 
-For validation errors, see [Troubleshooting return objects](Troubleshooting-return-objects).
+**Next:** [Evaluate text and use the result](Evaluating-text-and-using-results) explains token usage, detailed fields, cancellation, and client options. For validation errors, see [Troubleshooting return objects](Troubleshooting-return-objects).

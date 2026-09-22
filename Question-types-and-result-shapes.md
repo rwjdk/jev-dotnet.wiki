@@ -78,4 +78,4 @@ public bool? IsCancellation { get; set; }
 
 For full examples and behavior details, see [Jev Choice](Jev-Choice), [Jev Score](Jev-Score), and [Jev Noul](Jev-Noul).
 
-[Build a complete return object](Building-the-return-object) · [Troubleshooting](Troubleshooting-return-objects)
+[Build a complete return object](Building-the-return-object) · [Evaluate text and use results](Evaluating-text-and-using-results) · [Troubleshooting](Troubleshooting-return-objects)

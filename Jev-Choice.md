@@ -176,4 +176,4 @@ JevDotNet expects a `choice` answer under `Team`. It reads the selected name, ch
 - **Using Choice for severity:** if answers have a meaningful low-to-high order, [Score](Jev-Score) preserves a position between levels.
 - **Treating confidence as probability:** use `answer.Probabilities[option]` for one option's probability; use `answer.Confidence` for the overall concentration measure.
 
-[Build the full return object](Building-the-return-object) · [Question type overview](Question-types-and-result-shapes) · [TypeSafe Choice reference](https://docs.typesafe.ai/primitives/choice)
+[Build the full return object](Building-the-return-object) · [Evaluate text and use results](Evaluating-text-and-using-results) · [TypeSafe Choice reference](https://docs.typesafe.ai/primitives/choice)
