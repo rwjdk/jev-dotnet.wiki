@@ -2,6 +2,8 @@
 
 Most return object errors come from a mismatch between a question attribute and its property type. JevDotNet validates the shape before sending the request.
 
+The exception message names the property or response field and links to the relevant guide. Follow that link first; the checks below cover the most common fixes.
+
 | Symptom | What to check |
 | --- | --- |
 | No Jev question properties found | Add at least one `JevChoiceQuestion<T>`, `JevScoreQuestion<T>`, or `JevNoulQuestion` to a public instance property. |
@@ -21,6 +23,21 @@ Most return object errors come from a mismatch between a question attribute and 
 The library creates the result with `Activator.CreateInstance<T>()`. If creation fails, give the result class a public parameterless constructor. The examples use public classes with no declared constructor.
 
 Property names become request question IDs. If the API response has no answer for one of them, evaluation throws a `JsonException` naming that property. It also rejects a returned answer of the wrong question type or an undeclared Choice enum value. Check that your result type and the API response represent the same question set.
+
+For a detailed answer, the response must also include the fields needed by that type: Choice needs `choice`, `confidence`, and `probabilities`; Score needs `score`, `confidence`, `probabilities`, and `legend`; Noul needs `noul`. The exception identifies a missing field when possible. Compare the response shapes in the [Choice](Jev-Choice), [Score](Jev-Score), and [Noul](Jev-Noul) guides.
+
+## Client configuration
+
+You can construct `JevClient` with an API key string, or with `JevClientOptions` when you need to set a model, endpoint, or HTTP client factory:
+
+```csharp
+string apiKey = Environment.GetEnvironmentVariable("JEV_API_KEY")
+    ?? throw new InvalidOperationException("Set JEV_API_KEY first.");
+
+JevClient client = new(apiKey);
+```
+
+The default model is `jev-latest` and the default endpoint is `https://api.typesafe.ai/v1/systemone`. If you supply options, `ApiKey` and `Model` must not be blank, `Endpoint` must be an absolute URI, and `HttpClientFactory` must return an `HttpClient`. Keep API keys in environment variables or .NET user secrets, not source code. An HTTP error from the API may indicate an invalid key, unavailable model, or incorrect endpoint; check the HTTP status and your configuration.
 
 ## A minimal working shape
 
