@@ -102,7 +102,11 @@ public sealed class DetailedTicketRouting
     [JevChoiceQuestion<SupportTeam>("Which team should handle this ticket?")]
     public JevChoice<SupportTeam>? Team { get; set; }
 }
+```
 
+Then evaluate it and read the detailed answer:
+
+```csharp
 JevResponse<DetailedTicketRouting> detailedResponse =
     await client.EvaluateAsync<DetailedTicketRouting>(
         "My running shoes arrived in the wrong size. Can I exchange them?");

@@ -97,7 +97,11 @@ public sealed class DetailedIssueAssessment
     [JevScoreQuestion<IssueSeverity>("How severe is the reported issue?")]
     public JevScore<IssueSeverity>? Severity { get; set; }
 }
+```
 
+Then evaluate it and read the detailed answer:
+
+```csharp
 JevResponse<DetailedIssueAssessment> detailedResponse =
     await client.EvaluateAsync<DetailedIssueAssessment>(
         "The export button does nothing, but CSV export still works.");

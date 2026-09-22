@@ -85,7 +85,11 @@ public sealed class DetailedSupportSignals
     [JevNoulQuestion("Is the customer asking to speak with a person?")]
     public JevNoul? WantsHuman { get; set; }
 }
+```
 
+Then evaluate it and read the detailed answer:
+
+```csharp
 JevResponse<DetailedSupportSignals> detailedResponse =
     await client.EvaluateAsync<DetailedSupportSignals>(
         "I have asked three times now. Can I speak to a real person?");
