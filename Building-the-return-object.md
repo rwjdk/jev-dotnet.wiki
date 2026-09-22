@@ -123,7 +123,7 @@ double? breakageProbability = detailedResponse.Result.IsBroken?.Probability;
 bool? aboveSeventyPercent = detailedResponse.Result.IsBroken?.IsAtLeast(0.7);
 ```
 
-`JevNoul.Value` uses the default threshold of 0.5. To apply a custom threshold directly during mapping, use a `bool` or `bool?` property and put `threshold` on `[JevNoulQuestion]` as in the first example. See [Question types and result shapes](Question-types-and-result-shapes) for the full type matrix.
+`JevNoul.Value` uses the default threshold of 0.5. To apply a custom threshold directly during mapping, use a `bool` or `bool?` property and put `threshold` on `[JevNoulQuestion]` as in the first example. For each primitive's full behavior and examples, see [Choice](Jev-Choice), [Score](Jev-Score), and [Noul](Jev-Noul). The [question type matrix](Question-types-and-result-shapes) compares all property shapes.
 
 ## Checklist
 

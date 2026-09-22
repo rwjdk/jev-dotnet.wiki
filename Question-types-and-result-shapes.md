@@ -10,7 +10,7 @@ Each attributed property defines a question in the request and receives one answ
 
 The detailed record types are reference types, so their properties can also be declared nullable (for example `JevChoice<Category>?`). The enum in the Choice property must match the attribute's enum. The enum in `JevScore<TEnum>` must likewise match the Score attribute.
 
-## Choice: select one enum member
+## [Choice: select one enum member](Jev-Choice)
 
 ```csharp
 public enum Category
@@ -27,7 +27,7 @@ public Category? Category { get; set; }
 
 Use `JevChoice<Category>?` instead when you need `Choice`, `Confidence`, and `Probabilities` keyed by `Category`. The enum's `Description` supplies a criterion; without one, JevDotNet uses the member name. The API's chosen value must match a declared enum member.
 
-## Score: describe an ordered scale
+## [Score: describe an ordered scale](Jev-Score)
 
 ```csharp
 public enum Severity
@@ -43,7 +43,7 @@ public double? Severity { get; set; }
 
 The enum must contain 2–10 levels. JevDotNet orders levels by their numeric values. Use `JevScore<Severity>?` for `Score`, `Confidence`, `Probabilities`, and `Legend`, with the dictionaries keyed by `Severity`. The simple property holds the numeric score, not a `Severity` enum member.
 
-## Noul: probability or decision
+## [Noul: probability or decision](Jev-Noul)
 
 ```csharp
 [JevNoulQuestion("Is the product broken?")]
@@ -75,5 +75,7 @@ You may give Noul explicit true and false criteria. Supply **both** or neither:
     False = "The customer asks for help without cancelling")]
 public bool? IsCancellation { get; set; }
 ```
+
+For full examples and behavior details, see [Jev Choice](Jev-Choice), [Jev Score](Jev-Score), and [Jev Noul](Jev-Noul).
 
 [Build a complete return object](Building-the-return-object) · [Troubleshooting](Troubleshooting-return-objects)
